@@ -1,0 +1,64 @@
+.hero {
+  background: var(--gray-bg);
+  padding-top: 40px;
+}
+
+.hero__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.hero__title {
+  font-size: clamp(28px, 4vw, 40px);
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.hero__text {
+  max-width: 440px;
+  margin-top: 18px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.hero .btn {
+  margin-top: 20px;
+}
+
+.hero__image {
+  position: relative;
+  width: 100%;
+  max-width: var(--content);
+  margin-top: 30px;
+}
+
+.hero__image img {
+  width: 100%;
+  aspect-ratio: 1280 / 372;
+  min-height: 180px;
+  object-fit: cover;
+  border-radius: 2px 2px 0 0;
+}
+
+.hero__badge {
+  position: absolute;
+  top: 6%;
+  left: 22%;
+  display: grid;
+  place-items: center;
+  width: clamp(64px, 12vw, 98px);
+  aspect-ratio: 1;
+  font-size: clamp(10px, 1.4vw, 13px);
+  line-height: 1.15;
+  color: #000;
+  background: var(--accent-2);
+  clip-path: polygon(50% 0%, 61% 18%, 79% 9%, 79% 29%, 98% 32%, 86% 50%, 98% 68%, 79% 71%, 79% 91%, 61% 82%, 50% 100%, 39% 82%, 21% 91%, 21% 71%, 2% 68%, 14% 50%, 2% 32%, 21% 29%, 21% 9%, 39% 18%);
+  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.2));
+  transition: transform 0.3s ease;
+}
+
+.hero__image:hover .hero__badge {
+  transform: scale(1.08) rotate(-8deg);
+}
