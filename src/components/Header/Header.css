@@ -1,0 +1,134 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: #000;
+}
+
+.header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+  gap: 24px;
+}
+
+.header__logo img {
+  display: block;
+  height: 24px;
+  width: auto;
+}
+
+.header__list {
+  display: flex;
+  gap: 36px;
+}
+
+.header__link {
+  font-size: 14px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: #fff;
+  position: relative;
+  padding: 6px 0;
+}
+
+.header__link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0;
+  height: 2px;
+  background: var(--accent-2);
+  transition: width 0.25s ease;
+}
+
+.header__link:hover::after {
+  width: 100%;
+}
+
+.header__icons {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.header__icon {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  transition: background 0.2s ease;
+}
+
+.header__icon:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.burger {
+  display: none;
+  width: 32px;
+  height: 32px;
+  position: relative;
+}
+
+.burger span {
+  position: absolute;
+  left: 5px;
+  width: 22px;
+  height: 2px;
+  background: #fff;
+  border-radius: 2px;
+  transition: transform 0.3s ease, opacity 0.3s ease, top 0.3s ease;
+}
+
+.burger span:nth-child(1) { top: 9px; }
+.burger span:nth-child(2) { top: 15px; }
+.burger span:nth-child(3) { top: 21px; }
+
+.burger--open span:nth-child(1) { top: 15px; transform: rotate(45deg); }
+.burger--open span:nth-child(2) { opacity: 0; }
+.burger--open span:nth-child(3) { top: 15px; transform: rotate(-45deg); }
+
+@media (max-width: 900px) {
+  .header__list { gap: 22px; }
+  .header__link { font-size: 13px; }
+}
+
+@media (max-width: 768px) {
+  .burger { display: block; }
+  .header__icons { gap: 6px; }
+
+  .header__nav {
+    position: absolute;
+    top: 64px;
+    left: 0;
+    right: 0;
+    background: #000;
+    border-top: 1px solid #222;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.35s ease;
+  }
+
+  .header__nav--open {
+    max-height: 320px;
+  }
+
+  .header__list {
+    flex-direction: column;
+    gap: 0;
+    padding: 8px 20px 16px;
+  }
+
+  .header__link {
+    display: block;
+    padding: 14px 0;
+    border-bottom: 1px solid #1d1d1d;
+  }
+
+  .header__link::after { display: none; }
+}
