@@ -1,0 +1,116 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --accent: #852c6a;
+  --accent-hover: #6d2156;
+  --accent-2: #f4b63a;
+  --gray-bg: #f2f2f2;
+  --text: #000;
+  --content: 800px;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Roboto', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  color: var(--text);
+  background: #fff;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul {
+  list-style: none;
+}
+
+button {
+  font: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+/* Header uchun keng konteyner */
+.container {
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* Kontent qismi dizayndagi kabi torroq */
+.container--content {
+  max-width: calc(var(--content) + 40px);
+}
+
+.section {
+  padding: 50px 0 60px;
+}
+
+.section--no-top {
+  padding-top: 0;
+}
+
+.section__title {
+  font-size: clamp(24px, 3.2vw, 32px);
+  font-weight: 500;
+  line-height: 1.25;
+  margin-bottom: 32px;
+}
+
+.btn {
+  display: inline-block;
+  padding: 11px 36px;
+  font-size: 16px;
+  font-weight: 400;
+  text-transform: uppercase;
+  color: #fff;
+  background: var(--accent);
+  border-radius: 2px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.25);
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.btn:hover {
+  background: var(--accent-hover);
+  transform: translateY(-2px);
+}
+
+.link {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color 0.2s ease;
+}
+
+.link:hover {
+  color: var(--accent);
+}
+
+@media (max-width: 600px) {
+  .section {
+    padding: 40px 0 48px;
+  }
+  .section--no-top {
+    padding-top: 0;
+  }
+}
